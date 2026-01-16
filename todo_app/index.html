@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application Todo pour gérer vos tâches quotidiennes">
+    <title>Application Todo - INF563</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>📝 Ma Liste de Tâches</h1>
+            <p class="subtitle">Gérez vos tâches efficacement</p>
+        </header>
+
+        <main>
+            <!-- Zone de saisie des tâches -->
+            <section class="input-section">
+                <form id="todo-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="task-input" 
+                            placeholder="Entrez une nouvelle tâche..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="add-btn">
+                            <span>Ajouter</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filtres -->
+            <section class="filters">
+                <button class="filter-btn active" data-filter="all" id="filter-all">Toutes</button>
+                <button class="filter-btn" data-filter="pending" id="filter-pending">En cours</button>
+                <button class="filter-btn" data-filter="completed" id="filter-completed">Terminées</button>
+            </section>
+
+            <!-- Liste des tâches -->
+            <section class="tasks-section">
+                <ul id="task-list" class="task-list">
+                    <!-- Les tâches seront ajoutées dynamiquement -->
+                </ul>
+                <p id="empty-message" class="empty-message">Aucune tâche pour le moment. Ajoutez-en une !</p>
+            </section>
+
+            <!-- Statistiques -->
+            <section class="stats">
+                <div class="stat-item">
+                    <span id="total-count">0</span>
+                    <label>Total</label>
+                </div>
+                <div class="stat-item">
+                    <span id="pending-count">0</span>
+                    <label>En cours</label>
+                </div>
+                <div class="stat-item">
+                    <span id="completed-count">0</span>
+                    <label>Terminées</label>
+                </div>
+            </section>
+
+            <!-- Actions globales -->
+            <section class="global-actions">
+                <button id="clear-completed" class="btn-secondary">Supprimer terminées</button>
+                <button id="clear-all" class="btn-danger">Tout supprimer</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>INF563 - Test Logiciel | Projet E2E Selenium</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
